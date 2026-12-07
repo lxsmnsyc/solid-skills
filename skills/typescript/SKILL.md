@@ -16,7 +16,7 @@ Solid 2.0 types come from `solid-js` (renderer-neutral) and `@solidjs/web` (DOM 
     "jsxImportSource": "@solidjs/web",
     "strict": true
   },
-  "include": ["src", "env.d.ts", "env.ts", "solid-env.d.ts"]
+  "include": ["src", "env.ts", "solid-env.d.ts", "file-routes.d.ts"]
 }
 ```
 
@@ -26,9 +26,10 @@ Solid 2.0 types come from `solid-js` (renderer-neutral) and `@solidjs/web` (DOM 
 
 ## Ambient references
 
-Put these in one `env.d.ts` (a file with no `import` or `export` is fine for `reference` lines):
+Put ambient references in `src/env.d.ts`, not in an `env.d.ts` at the project root. TypeScript skips a `.d.ts` file that shares its name with a `.ts` file, and the root already holds `env.ts`.
 
 ```ts
+// src/env.d.ts
 /// <reference types="@solidjs/vite-plugin/boundary-modules" />
 /// <reference types="@solidjs/image/env" />
 ```
@@ -46,7 +47,7 @@ Put these in one `env.d.ts` (a file with no `import` or `export` is fine for `re
 - **Forward element props** with `JSX.ButtonHTMLAttributes<HTMLButtonElement>` and split them with `omit` and `merge`, not spread or destructuring.
 - **Pass values, not accessors.** `<Results query={query()} />` is reactive. Type a prop `Accessor<T>` only when the child needs the function.
 - **Refs**: declare `let el!: HTMLInputElement` and read it only in handlers or `onSettled`. A forwarded ref prop is `Ref<T>`.
-- **Events**: read `event.currentTarget`. `event.target` is narrowed only for input events on form controls.
+- **Events**: read `event.currentTarget`, which is typed as the element the handler is on.
 - **Generic arrow components** in `.tsx` need a trailing comma: `<T,>(props: ...) =>`.
 
 ## Signals, memos and stores
@@ -82,7 +83,7 @@ export default function Results(props: RouteProps<typeof route>) {
 - **`fileRoutes({ types: true })`** generates the declaration for `virtual:file-routes`. Without it `paths` is untyped. Keep the generated file in `include`.
 - **Search** is a Standard Schema on the route (Valibot, Zod, ArkType). Read it with `useSearchParams(paths.x)`. Types flow into `paths.x({ q })` too. Do not cast raw strings.
 - **Hand-written trees** wrap extracted arrays in `defineRoutes([...])`. A bare array widens paths to `string`.
-- **`matchFilters: { id: int }`** types the param as `number` at `paths` call sites.
+- **`matchFilters: { id: int }`** types the param as `number` at `paths` call sites (`paths.posts(2)`). In `params`, in `preload` and at runtime the value is still a `string`.
 - **Always build URLs with `paths`.** A wrong param type is a compile error.
 
 ## Related

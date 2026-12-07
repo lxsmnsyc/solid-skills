@@ -63,7 +63,7 @@ for (const page of pages) {
 ## Rules for every shape
 
 - **Typed env.** Put Standard Schema validators in `env.ts` at the project root, as `{ server, client }`. Import values from `virtual:solid-env/server` in server modules and from `virtual:solid-env/client` anywhere. Do not read `process.env` or `import.meta.env` in app code. Client keys need the `VITE_` prefix. Server validators must be synchronous.
-- **Server-only modules.** A module that holds secrets, database access or auth starts with `import 'server-only';`. A client import of it then fails the build. Add `/// <reference types="@solidjs/vite-plugin/boundary-modules" />` to an `env.d.ts`. Use `import 'client-only';` for the reverse.
+- **Server-only modules.** A module that holds secrets, database access or auth starts with `import 'server-only';`. A client import of it then fails the build. Add `/// <reference types="@solidjs/vite-plugin/boundary-modules" />` to `src/env.d.ts`. Do not name the file `env.d.ts` at the project root: TypeScript skips it because the root `env.ts` has the same name. Use `import 'client-only';` for the reverse.
 - **Render mode.** The default `'stream'` sends fallbacks first and the content after. Crawlers, `curl` and clients without scripts never see the content. Use `start.renderMode: 'async'` for prerendered pages and for any page that must be readable without scripts. A middleware can set `event.renderMode` per request.
 - **Seams before entry files.** Use these options instead of writing `src/entry-server.tsx` or `src/entry-client.tsx`:
 

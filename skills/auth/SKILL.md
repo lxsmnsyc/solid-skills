@@ -45,7 +45,7 @@ export async function getOrders() {
 - **Store an id.** A signed cookie is readable by the browser. Keep `userId` in it and look up the rest on the server.
 - **Set the attributes explicitly**: `httpOnly`, `secure`, `sameSite` and `maxAge`. Put an expiry in the payload too, because a client can replay an old cookie.
 - **Take the secret from typed env** (`virtual:solid-env/server`). A list of secrets rotates: the first signs, all verify.
-- **Write through the response.** Call `getRequestEvent().response.headers.append('set-cookie', ...)` before the response head commits. A later write is dropped.
+- **Write through the response.** Call `getRequestEvent().response.headers.append('set-cookie', ...)` before the response head commits. A later write throws in development and is reported and ignored in production.
 - **A write does not change the read.** `getSession()` reads the request cookie, so it returns the old session after `setSession()` in the same request. Redirect, and the next request carries the new cookie.
 
 ## Middleware

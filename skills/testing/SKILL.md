@@ -36,7 +36,8 @@ export default defineConfig({
 ## Write
 
 - **Flush before asserting.** Writes apply on the next microtask. `setCount(1); count()` still returns the old value. Call `flush()` from `solid-js` after a write and before the assertion.
-- **Own every computation.** Create signals, memos and effects inside `createRoot` and call `dispose` at the end of the test, so nothing leaks into the next test.
+- **Own every computation.** Create signals, memos and effects inside `createRoot`, return what the test needs, and call `dispose` at the end, so nothing leaks into the next test.
+- **Write outside the root.** A setter called inside the `createRoot` callback is a write in an owned scope and throws `[REACTIVE_WRITE_IN_OWNED_SCOPE]`.
 - **Render components** with `@solidjs/testing-library` (the `next` tag for Solid 2.0). Query by role and label, as a user would find the element.
 - **Async values.** Wait for the content to replace the `Loading` fallback with `findBy*` queries. Do not assert on the fallback disappearing at a fixed time.
 
@@ -44,14 +45,15 @@ export default defineConfig({
 import { createMemo, createRoot, createSignal, flush } from 'solid-js';
 
 it('doubles the count', () => {
-  createRoot(dispose => {
+  const { doubled, setCount, dispose } = createRoot(dispose => {
     const [count, setCount] = createSignal(1);
     const doubled = createMemo(() => count() * 2);
-    setCount(2);
-    flush();
-    expect(doubled()).toBe(4);
-    dispose();
+    return { doubled, setCount, dispose };
   });
+  setCount(2);
+  flush();
+  expect(doubled()).toBe(4);
+  dispose();
 });
 ```
 

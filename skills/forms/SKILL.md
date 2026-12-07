@@ -69,7 +69,7 @@ Control only the fields that need feedback while typing. The rest stay uncontrol
 
 ## Inputs are not strictly controlled
 
-A bound `value` is rewritten when another dynamic attribute on the same element changes. An edit the signal never saw is lost, and dev builds warn with `UNCOMMITTED_INPUT_OVERWRITTEN`.
+A bound `value` is written again whenever its binding re-runs: when another binding in the same template changes, when a spread re-runs, or when the source fires with an equal value. An edit the signal never saw is lost, and dev builds warn with `UNCOMMITTED_INPUT_OVERWRITTEN`.
 
 1. **Type into a draft signal on `onInput`**, and commit it on `onChange` or submit.
 2. **Write back a rejected edit.** When a handler refuses the input, set `e.currentTarget.value = accepted`. Do not use `equals: false`.

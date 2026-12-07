@@ -14,12 +14,14 @@ Wrap every read in `query` with a key.
 ```ts
 import { query } from '@solidjs/router';
 
-export const getPost = query(async (id: number) => {
+export const getPost = query(async (id: string) => {
   'use server';
-  const postId = check(POST_ID, id);
+  const postId = Number(check(POST_ID, id));
   return db.posts.get(postId);
 }, 'posts');
 ```
+
+Route params arrive as strings, even with `matchFilters: { id: int }`. Take the param as a `string`, validate its pattern, then convert it (`POST_ID = v.pipe(v.string(), v.regex(/^[1-9][0-9]{0,9}$/))`).
 
 A query:
 
@@ -87,14 +89,14 @@ Use `formAction` for every form that submits data.
 ```tsx
 import { formAction } from '@solidjs/router';
 
-export const deletePost = formAction(async (id: number) => {
+export const deletePost = formAction(async (id: string) => {
   'use server';
-  const postId = check(POST_ID, id);
+  const postId = Number(check(POST_ID, id));
   await db.posts.delete(postId);
   throw redirect(paths.posts());
 });
 
-<form action={deletePost.with(post().id)} method="post">
+<form action={deletePost.with(props.params.id)} method="post">
   <button type="submit">Delete</button>
 </form>;
 ```

@@ -28,7 +28,7 @@ export default defineConfig({
 ```
 
 ```ts
-// env.d.ts
+// src/env.d.ts (a root env.d.ts is skipped when env.ts exists)
 /// <reference types="@solidjs/image/env" />
 ```
 
