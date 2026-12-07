@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lxsmnsyc-solid-skills",
+  "description": "Agent skills for SolidJS 2.0 by lxsmnsyc.",
+  "owner": {
+    "name": "Alexis Munsayac",
+    "url": "https://github.com/lxsmnsyc"
+  },
+  "plugins": [
+    {
+      "name": "solid-skills",
+      "description": "Agent skills for SolidJS 2.0.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

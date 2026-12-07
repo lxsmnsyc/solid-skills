@@ -1,0 +1,11 @@
+{
+  "name": "solid-skills",
+  "description": "Agent skills for SolidJS 2.0.",
+  "version": "0.0.0",
+  "author": {
+    "name": "Alexis Munsayac",
+    "url": "https://github.com/lxsmnsyc"
+  },
+  "repository": "https://github.com/lxsmnsyc/solid-skills",
+  "license": "MIT"
+}
