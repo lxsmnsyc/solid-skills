@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All seven skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All nine skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -41,6 +41,25 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 - `serverFunctions.serverSetup` registers the router's single-flight collector before the first dispatch.
 - CSRF is same-origin by default. Add trusted origins with `configureServerFunctionsServer({ csrf: { origin } })`; never disable it.
 - `serverFunctions: { components: true }` (experimental) lets a server function return a component.
+
+## router-setup
+
+- Always use file routes (`filesystem-routing` with `@solidjs/router/fs`), typed with `defineFileRoute` and `types: true`.
+- One router at module level. Components use hooks and import the instance only for `paths` or `match`.
+- Plain `<a>` with `paths`. Link state styled through `aria-current` and `data-active`.
+- Typed search params through a `search` schema.
+- Preload strategy chosen per route: intent, viewport, eager, or `preload="false"`.
+- API routes through `httpMethods` and `createAPIHandler` for callers outside the app.
+
+## router-data
+
+- Every read is a `query` with a key, read with `createMemo` or `createProjection`.
+- Route `preload` calls the page's queries.
+- `liveQuery` for server-pushed state.
+- Every POST server function is a mutation. Name revalidation keys with `respond`, and mark non-mutating POSTs with `revalidate: ''`.
+- `formAction` for forms with `.with(...)`. Direct calls or `action` from `solid-js` outside forms. No `useAction`.
+- `createOptimisticStore` with `.onSubmit` for optimistic UI. `useSubmissions` for settled results only.
+- `createFlightDataCollector(Router)` registered in `serverFunctions.serverSetup`.
 
 ## components-jsx
 

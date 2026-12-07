@@ -8,6 +8,8 @@ Skills for Claude Code and other agents that support the Agent Skills format, fo
 - [`async-boundaries`](skills/async-boundaries/SKILL.md): treat every derived value as able to suspend, and wrap the output of each component that declares async state in `Errored` and `Loading`.
 - [`app-setup`](skills/app-setup/SKILL.md): set up an app with `@solidjs/vite-plugin` start mode, `@solidjs/router` and Nitro, and pick between SSR with a server, prerendered static pages and a client-rendered app.
 - [`server-functions`](skills/server-functions/SKILL.md): validate every argument of a `"use server"` function before anything else, keep authorization separate, and keep the CSRF check.
+- [`router-setup`](skills/router-setup/SKILL.md): route with file routes and `@solidjs/router`, link with plain anchors and typed `paths`, and pick a preload strategy per route.
+- [`router-data`](skills/router-data/SKILL.md): read through `query` and route `preload` functions, mutate through `formAction` or direct calls, and name the revalidation keys of every mutation.
 - [`components-jsx`](skills/components-jsx/SKILL.md): code-split hidden components with `lazy`, render browser-only widgets with `clientOnly`, and write JSX the compiler can inline.
 - [`solid-library`](skills/solid-library/SKILL.md): publish a library as JSX source under a `solid` export condition, with Solid as a peer dependency.
 - [`testing`](skills/testing/SKILL.md): test with Vitest, flush before asserting, split client and server projects, and assert on re-runs with `@solidjs/diagnostics`.
