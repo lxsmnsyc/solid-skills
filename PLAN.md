@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All thirteen skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All nineteen skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -112,3 +112,35 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 
 - vitest with `environment: 'jsdom'` set explicitly. Tests compile for the client.
 - Server tests in a separate project with `environment: 'node'`.
+
+## ssr-safe-state
+
+- App state created in a provider and shared with context, never at module scope (one object for every request on the server).
+- Per-request identity on `getRequestEvent().locals`. Constants are fine at module level.
+
+## hydration-safe-code
+
+- Browser APIs in effect functions or `onSettled`. Per-run values computed on the server or read after hydration. `createUniqueId` for ids.
+- No markup the browser rewrites. How to read hydration warnings.
+
+## auth
+
+- Identity read from `locals` in every server function, never from an argument.
+- Middleware authenticates once and redirects sections. A pathless layout route guards client navigation.
+- Signed cookie sessions storing an id. Sign in and out as form actions. `next` validated on the server.
+
+## forms
+
+- `formAction` posting to a validated server function. Expected errors as values per field, failures thrown.
+- `aria-busy` for pending, `createOptimisticStore` for optimistic display, live validation as a memo.
+- Draft signal on input, commit on change. `createStore(fn, seed)` for edit screens.
+
+## typescript
+
+- `jsxImportSource: "@solidjs/web"`, ambient references, generated env and route types in `include`.
+- Async memo accessors have the resolved type. `RouteProps<typeof route>` instead of hand-written params.
+
+## observability
+
+- `observe: true` builds, `configureClientErrors` in `clientSetup`, `configureServerErrors` in `serverSetup`.
+- Records through `OBSERVE?.records.subscribe`, explicit `values` redaction, never return error details to the client.
