@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content.
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All seven skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -37,7 +37,7 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 ## server-functions
 
 - Validate every argument of a `"use server"` function first, before auth or side effects, with a Standard Schema library in a `server-only` module. Bound every string, number and list. Arguments arrive through seroval, so check decoded values (`Date`, `Map`, `Set`).
-- Validation checks shape; authorization stays a separate check.
+- Validation checks shape. Authorization stays a separate check.
 - `serverFunctions.serverSetup` registers the router's single-flight collector before the first dispatch.
 - CSRF is same-origin by default. Add trusted origins with `configureServerFunctionsServer({ csrf: { origin } })`; never disable it.
 - `serverFunctions: { components: true }` (experimental) lets a server function return a component.
@@ -49,11 +49,6 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 - `class={styles.x}` directly so CSS module classes inline.
 - Relative asset URLs in `src`/`href` so they bundle and follow `base`.
 - Compare against `compiler: 'babel'` when native output looks wrong.
-
-## diagnose-reactivity
-
-- `@solidjs/diagnostics` dev dependency enables `/__solid/diagnostics` (`begin`/`end`, `whyDidRun`, costs). Query it instead of guessing.
-- `performanceTracks` for the Chrome Performance panel; `observe: true` for production monitoring.
 
 ## solid-library
 

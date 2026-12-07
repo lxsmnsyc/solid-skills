@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "solid-skills",
-      "description": "Agent skills for SolidJS 2.0.",
+      "description": "Agent skills for SolidJS 2.0: derived-state, async-boundaries, app-setup, server-functions, components-jsx, solid-library and testing. Derive state instead of syncing it with effects, place Loading and Errored boundaries, set up apps with start mode, router and Nitro, validate server function input, code-split with lazy and clientOnly, publish libraries, and test reactive code.",
       "source": "./",
       "category": "development"
     }

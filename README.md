@@ -4,7 +4,15 @@ Skills for Claude Code and other agents that support the Agent Skills format, fo
 
 ## Skills
 
-None yet.
+- [`derived-state`](skills/derived-state/SKILL.md): never write state from an effect. Use a function, memo, async memo, writable derivation, action or `onSettled` before `createEffect`.
+- [`async-boundaries`](skills/async-boundaries/SKILL.md): treat every derived value as able to suspend, and wrap the output of each component that declares async state in `Errored` and `Loading`.
+- [`app-setup`](skills/app-setup/SKILL.md): set up an app with `@solidjs/vite-plugin` start mode, `@solidjs/router` and Nitro, and pick between SSR with a server, prerendered static pages and a client-rendered app.
+- [`server-functions`](skills/server-functions/SKILL.md): validate every argument of a `"use server"` function before anything else, keep authorization separate, and keep the CSRF check.
+- [`components-jsx`](skills/components-jsx/SKILL.md): code-split hidden components with `lazy`, render browser-only widgets with `clientOnly`, and write JSX the compiler can inline.
+- [`solid-library`](skills/solid-library/SKILL.md): publish a library as JSX source under a `solid` export condition, with Solid as a peer dependency.
+- [`testing`](skills/testing/SKILL.md): test with Vitest, flush before asserting, split client and server projects, and assert on re-runs with `@solidjs/diagnostics`.
+
+Solid also ships skills inside its packages: `solid-2.0`, `solid-2.0-cheatsheet` and `reactivity-diagnostics` in `solid-js`, `server-components` in `@solidjs/web`, and `agent-loops` in `@solidjs/diagnostics`. The skills here point to them instead of repeating them.
 
 ## Install
 
@@ -16,6 +24,10 @@ As a Claude Code plugin:
 ```
 
 Or copy a skill folder into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+
+## Scope
+
+The skills cover Solid 2.0 only. They hold rules for writing new code, not for migrating from 1.x.
 
 ## License
 
