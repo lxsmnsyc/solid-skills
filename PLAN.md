@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All nine skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All eleven skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -32,6 +32,7 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 - `renderMode: 'async'` for prerendered pages and crawler-facing output.
 - Use the seams (`start.middleware`, `serverRenderSetup`, `serverSetup`, `clientSetup`) before authoring entry files.
 - Cloudflare: `serverFunctions.devMiddleware: false` so dev sees workerd bindings.
+- `@solidjs/start-devtools` as a dev dependency. Ask the user for its copied report when runtime evidence is needed.
 - Keep `productionErrorBoundary` on unless an error middleware owns errors.
 
 ## server-functions
@@ -68,6 +69,19 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 - `class={styles.x}` directly so CSS module classes inline.
 - Relative asset URLs in `src`/`href` so they bundle and follow `base`.
 - Compare against `compiler: 'babel'` when native output looks wrong.
+
+## images
+
+- `@solidjs/image` for every raster image: `?image` for local files, `image:` with `transformURL` for CDN images.
+- `alt` always, one `eager` image per page, `sizes` for narrow images, `errorFallback` for images that can fail.
+- A `fallback` must call its `onLoad` argument after mounting.
+- `?image-url` for single files (CSS backgrounds, canvas, static `og:image`).
+
+## og-images
+
+- `@solidjs/ogp` only for apps with a runtime server. Static sites use a static image.
+- `ogp()` before `solid()`. Absolute `origin` from typed env. 1200 by 630 through an inline `imageOptions` literal.
+- Small JSON-safe arguments, no secrets, synchronous content, flexbox layout.
 
 ## solid-library
 

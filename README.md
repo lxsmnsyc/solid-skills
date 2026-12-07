@@ -11,6 +11,8 @@ Skills for Claude Code and other agents that support the Agent Skills format, fo
 - [`router-setup`](skills/router-setup/SKILL.md): route with file routes and `@solidjs/router`, link with plain anchors and typed `paths`, and pick a preload strategy per route.
 - [`router-data`](skills/router-data/SKILL.md): read through `query` and route `preload` functions, mutate through `formAction` or direct calls, and name the revalidation keys of every mutation.
 - [`components-jsx`](skills/components-jsx/SKILL.md): code-split hidden components with `lazy`, render browser-only widgets with `clientOnly`, and write JSX the compiler can inline.
+- [`images`](skills/images/SKILL.md): render raster images with `@solidjs/image`, with one eager image per page, `sizes` on narrow images and `?image-url` for single files.
+- [`og-images`](skills/og-images/SKILL.md): generate Open Graph images from JSX with `@solidjs/ogp`, with small URL arguments, an absolute origin and satori-compatible layout.
 - [`solid-library`](skills/solid-library/SKILL.md): publish a library as JSX source under a `solid` export condition, with Solid as a peer dependency.
 - [`testing`](skills/testing/SKILL.md): test with Vitest, flush before asserting, split client and server projects, and assert on re-runs with `@solidjs/diagnostics`.
 

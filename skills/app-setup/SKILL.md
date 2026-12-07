@@ -74,6 +74,7 @@ for (const page of pages) {
   | `start.serverSetup` | Before anything else loads on the server | OpenTelemetry and other instrumentation |
   | `start.clientSetup` | Before the client hydrates or mounts | Error reporters, `vite:preloadError` listeners |
 
+- **Devtools.** Install `@solidjs/start-devtools` as a dev dependency. Start mode detects it and mounts the toolbar in development only (Alt+Shift+D opens it). With authored entries, wrap the app in `DevToolbar` from the package. It is a passthrough in production. The toolbar is for people: when a bug needs runtime evidence the agent cannot capture itself, ask the user to paste the report from the panel's copy button.
 - **Production error boundary.** Keep `start.productionErrorBoundary` on. It sends a generic 500 page without the stack. Turn it off only when an error middleware handles errors.
 
 ## Related
