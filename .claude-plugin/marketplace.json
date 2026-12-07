@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "solid-skills",
-      "description": "Agent skills for SolidJS 2.0: derived-state, async-boundaries, app-setup, server-functions, router-setup, router-data, components-jsx, images, og-images, solid-library and testing. Derive state instead of syncing it with effects, place Loading and Errored boundaries, set up apps with start mode and Nitro, validate server function input, route with file routes and typed paths, load data with query and mutate with revalidation keys, code-split with lazy and clientOnly, render optimized and generated images, publish libraries, and test reactive code.",
+      "description": "Agent skills for SolidJS 2.0: derived-state, reactivity, async-boundaries, streaming, app-setup, server-functions, router-setup, router-data, components-jsx, images, og-images, solid-library and testing. Derive state instead of syncing it with effects, follow the reactivity rules linters cannot check, place Loading and Errored boundaries, stream HTML and data, set up apps with start mode and Nitro, validate server function input, route with file routes, load data with query, code-split with lazy and clientOnly, render optimized and generated images, publish libraries, and test reactive code.",
       "source": "./",
       "category": "development"
     }

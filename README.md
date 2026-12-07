@@ -5,7 +5,9 @@ Skills for Claude Code and other agents that support the Agent Skills format, fo
 ## Skills
 
 - [`derived-state`](skills/derived-state/SKILL.md): never write state from an effect. Use a function, memo, async memo, writable derivation, action or `onSettled` before `createEffect`.
+- [`reactivity`](skills/reactivity/SKILL.md): rules the linter and dev diagnostics cannot check, such as reading inputs before the first `await`, avoiding waterfalls and cancelling superseded work.
 - [`async-boundaries`](skills/async-boundaries/SKILL.md): treat every derived value as able to suspend, and wrap the output of each component that declares async state in `Errored` and `Loading`.
+- [`streaming`](skills/streaming/SKILL.md): send the layout first and stream slow regions, order reveals with `Reveal`, stream data from async generator server functions, and follow the cancellation contract.
 - [`app-setup`](skills/app-setup/SKILL.md): set up an app with `@solidjs/vite-plugin` start mode, `@solidjs/router` and Nitro, and pick between SSR with a server, prerendered static pages and a client-rendered app.
 - [`server-functions`](skills/server-functions/SKILL.md): validate every argument of a `"use server"` function before anything else, keep authorization separate, and keep the CSRF check.
 - [`router-setup`](skills/router-setup/SKILL.md): route with file routes and `@solidjs/router`, link with plain anchors and typed `paths`, and pick a preload strategy per route.

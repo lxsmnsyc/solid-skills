@@ -48,15 +48,21 @@ const [draft, setDraft] = createSignal(() => props.value);
 
 Read every input in the compute function. The effect function is untracked, so a read there never re-runs the effect.
 
+Declare the effect function at module level when you can, and pass everything it needs through the compute function's return value. A module-level function cannot close over the component's signals, props or setters. It can only use what the compute function tracked and handed over, so an untracked read or a stray state write becomes impossible instead of a review finding.
+
 ```ts
-createEffect(
-  () => ({ amount: subtotal(), currency: currency() }),
-  ({ amount, currency }) => {
-    const widget = payments.mount(element, { amount, currency });
-    return () => widget.unmount();
-  },
-);
+// Module level: sees only its arguments
+function syncTitle({ title, unread }: { title: string; unread: number }) {
+  document.title = unread > 0 ? `(${unread}) ${title}` : title;
+}
+
+function Inbox(props: { title: string }) {
+  createEffect(() => ({ title: props.title, unread: unreadCount() }), syncTitle);
+  // ...
+}
 ```
+
+Keep the effect function inline only when it needs something that cannot pass through the compute value, and still read every reactive input in the compute function.
 
 One write is allowed: a callback the effect or `onSettled` registers, such as a `ResizeObserver`, a socket listener or a media query listener, may write a signal. That write records a new input from outside the graph. It does not copy a value the graph already has.
 

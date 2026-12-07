@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All eleven skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All thirteen skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -12,13 +12,34 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
   - the event handler or an `action` for work an interaction causes,
   - `onSettled` for one-time setup after render.
 - `createEffect` stays for driving systems Solid does not own (widgets, subscriptions, browser APIs). Read every input in the compute function.
+- Declare the effect function at module level when possible, so it sees only what the compute function tracked and returned.
 - A callback the effect registers (`ResizeObserver`, socket listener) may write a signal: it records a new outside input.
+
+## reactivity
+
+- Read every input before the first `await` or `yield`.
+- Avoid waterfalls: start requests from inputs known up front.
+- Abort a superseded run's request with `onCleanup` before the first `await`.
+- Never cache a promise created inside a computation.
+- Stop propagation with a memo. Pick signal, store or projection by shape.
+- `isPending`, `latest` and `Loading on` instead of loading flags. `onFlush` for independent writes.
+- Tentative mutation state in `createOptimistic` inside an `action`.
+- Custom primitives take and return accessors.
 
 ## async-boundaries
 
 - Assume every memo, plain function and prop derived from one can suspend, even when it is sync today.
 - A component that declares an async value wraps its whole returned JSX in `Errored` and `Loading`, at the top of the tree below the declaration. An async read without a boundary defers the root mount (`ASYNC_OUTSIDE_LOADING_BOUNDARY`); an error without one halts reactivity (`REACTIVITY_HALTED`).
 - Tighter boundaries lower down are allowed for better fallbacks. They add to the top one.
+
+## streaming
+
+- Layout outside the boundaries, one `Loading` per slow region, `Reveal` to order them.
+- Async generator server functions for values that add up, `liveQuery` for values that replace.
+- `createProjection(async function* ...)` to collect chunks, `seedLoadingValue` against fallback flashes.
+- Finished blocks in a keyed `For`, only the trailing block re-renders. Sanitize model HTML.
+- Forward `request.signal` upstream for single-consumer streams. Durable jobs run server-side with a live source and a Stop action.
+- Catch the abort so Stop does not reach `Errored`.
 
 ## app-setup
 
