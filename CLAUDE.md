@@ -28,7 +28,9 @@ Never run `claude plugin eval`. It costs tokens.
 
 ## Accuracy
 
-Skills teach Solid 2.0 APIs. Check every API name, signature and behavior against the Solid 2.0 source or docs before writing it into a skill. Do not carry over Solid 1.x APIs or patterns unless the skill marks them as 1.x and says what replaced them. Code examples must run on the Solid 2.0 version the skill names.
+Skills teach Solid 2.0 only. There are no migration skills and no 1.x content: no 1.x APIs, no "was X, now Y" notes, no upgrade steps for `vite-plugin-solid` or SolidStart. Check every API name, signature and behavior against the Solid 2.0 source or docs before writing it into a skill. Code examples must run on the Solid 2.0 version the skill names.
+
+`PLAN.md` lists the planned skills and the rules each one holds. Update it when a skill ships or a rule changes.
 
 ## Adding or changing a skill
 

@@ -1,0 +1,65 @@
+# Plan
+
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content.
+
+## derived-state
+
+- Do not write signals or stores from an effect function. A write there starts a second pass, so readers of the copy lag one flush (`EFFECT_RELAY_TEAR`, `EFFECT_WRITES_OWN_SOURCE`).
+- Avoid `createEffect` and its variants (`createRenderEffect`, `createTrackedEffect`, `createReaction`). Use instead:
+  - a plain function or `createMemo` for computed values,
+  - an async memo or `createStore(fn)` for fetched data,
+  - `createSignal(fn)` or `createStore(fn, seed)` for an editable copy that resets with its source,
+  - the event handler or an `action` for work an interaction causes,
+  - `onSettled` for one-time setup after render.
+- `createEffect` stays for driving systems Solid does not own (widgets, subscriptions, browser APIs). Read every input in the compute function.
+- A callback the effect registers (`ResizeObserver`, socket listener) may write a signal: it records a new outside input.
+
+## async-boundaries
+
+- Assume every memo, plain function and prop derived from one can suspend, even when it is sync today.
+- A component that declares an async value wraps its whole returned JSX in `Errored` and `Loading`, at the top of the tree below the declaration. An async read without a boundary defers the root mount (`ASYNC_OUTSIDE_LOADING_BOUNDARY`); an error without one halts reactivity (`REACTIVITY_HALTED`).
+- Tighter boundaries lower down are allowed for better fallbacks. They add to the top one.
+
+## app-setup
+
+- Full-stack apps use `@solidjs/vite-plugin` with `start`, `@solidjs/router` (generated file routes from `filesystem-routing` for many routes), and Nitro (`nitro/vite`) with the host preset for Vercel and Cloudflare.
+- Pick the shape by what the app needs (see poketerra, compostate/website, solid-labels/website, teks):
+  - server work: `ssr: true`, `serverFunctions`, Nitro;
+  - no server work, routes known at build time: `ssr: true`, `start.renderMode: 'async'`, `vite build` then a prerender script calling `handleRequest` per page into `dist/client`; static host, no Nitro;
+  - no server work, app-like: `start: true` client mode, prerendered shell.
+- Typed env through `env.ts` and `virtual:solid-env/server` / `virtual:solid-env/client`. Server validators are sync.
+- Modules with secrets, database or auth import `server-only`. Add `/// <reference types="@solidjs/vite-plugin/boundary-modules" />`.
+- `renderMode: 'async'` for prerendered pages and crawler-facing output.
+- Use the seams (`start.middleware`, `serverRenderSetup`, `serverSetup`, `clientSetup`) before authoring entry files.
+- Cloudflare: `serverFunctions.devMiddleware: false` so dev sees workerd bindings.
+- Keep `productionErrorBoundary` on unless an error middleware owns errors.
+
+## server-functions
+
+- Validate every argument of a `"use server"` function first, before auth or side effects, with a Standard Schema library in a `server-only` module. Bound every string, number and list. Arguments arrive through seroval, so check decoded values (`Date`, `Map`, `Set`).
+- Validation checks shape; authorization stays a separate check.
+- `serverFunctions.serverSetup` registers the router's single-flight collector before the first dispatch.
+- CSRF is same-origin by default. Add trusted origins with `configureServerFunctionsServer({ csrf: { origin } })`; never disable it.
+- `serverFunctions: { components: true }` (experimental) lets a server function return a component.
+
+## components-jsx
+
+- `lazy` (`solid-js`) for components not shown on first render: dialogs, closed tabs, false `Show`/`Match` branches, routes. Inside a `Loading`. `.preload()` on intent. Default export or `{ export: "Name" }`.
+- `clientOnly` (`@solidjs/web`) for components using browser-only libraries. Size-matched `fallback`. `{ lazy: true }` for rarely opened ones. Never import a browser-only library from a server-rendered module.
+- `class={styles.x}` directly so CSS module classes inline.
+- Relative asset URLs in `src`/`href` so they bundle and follow `base`.
+- Compare against `compiler: 'babel'` when native output looks wrong.
+
+## diagnose-reactivity
+
+- `@solidjs/diagnostics` dev dependency enables `/__solid/diagnostics` (`begin`/`end`, `whyDidRun`, costs). Query it instead of guessing.
+- `performanceTracks` for the Chrome Performance panel; `observe: true` for production monitoring.
+
+## solid-library
+
+- JSX source under a `solid` export condition before `import`, built with `tsc` (`jsx: "preserve"`, `jsxImportSource: "@solidjs/web"`), CSS copied. `solid-js` and `@solidjs/web` as peers. Each subpath export has its own `solid` entry.
+
+## testing
+
+- vitest with `environment: 'jsdom'` set explicitly. Tests compile for the client.
+- Server tests in a separate project with `environment: 'node'`.
