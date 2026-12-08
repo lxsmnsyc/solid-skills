@@ -1,7 +1,7 @@
 {
   "name": "solid-skills",
-  "description": "Agent skills for SolidJS 2.0: derived-state, reactivity, async-boundaries, streaming, ssr-safe-state, hydration-safe-code, app-setup, server-functions, auth, forms, router-setup, router-data, components-jsx, images, og-images, solid-library, testing, typescript and observability. Derive state instead of syncing it with effects, follow the reactivity rules linters cannot check, place Loading and Errored boundaries, stream HTML and data, keep state request-scoped and hydration-safe, set up apps with start mode and Nitro, validate and authorize server functions, build forms, route with file routes, load data with query, code-split, render images, publish libraries, test, type and monitor apps.",
-  "version": "0.5.1",
+  "description": "Agent skills for SolidJS 2.0: derived-state, reactivity, async-boundaries, streaming, ssr-safe-state, hydration-safe-code, app-setup, server-functions, auth, forms, router-setup, router-data, components-jsx, images, og-images, solid-library, community-primitives, testing, typescript and observability. Derive state instead of syncing it with effects, follow the reactivity rules linters cannot check, place Loading and Errored boundaries, stream HTML and data, keep state request-scoped and hydration-safe, set up apps with start mode and Nitro, validate and authorize server functions, build forms, route with file routes, load data with query, code-split, render images, publish libraries, use community primitives, test, type and monitor apps.",
+  "version": "0.6.0",
   "author": {
     "name": "Alexis Munsayac",
     "url": "https://github.com/lxsmnsyc"

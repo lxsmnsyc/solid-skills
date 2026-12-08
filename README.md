@@ -20,6 +20,7 @@ Skills for Claude Code and other agents that support the Agent Skills format, fo
 - [`images`](skills/images/SKILL.md): render raster images with `@solidjs/image`, with one eager image per page, `sizes` on narrow images and `?image-url` for single files.
 - [`og-images`](skills/og-images/SKILL.md): generate Open Graph images from JSX with `@solidjs/ogp`, with small URL arguments, an absolute origin and satori-compatible layout.
 - [`solid-library`](skills/solid-library/SKILL.md): publish a library as JSX source under a `solid` export condition, with Solid as a peer dependency.
+- [`community-primitives`](skills/community-primitives/SKILL.md): use `@solid-primitives/*` packages on their Solid 2.0 line for browser APIs, with refs passed as accessors, server fallbacks and persisted state cleaned up.
 - [`typescript`](skills/typescript/SKILL.md): tsconfig for `@solidjs/web`, typing props, routes, async memos and context, and the ambient references other skills need.
 - [`observability`](skills/observability/SKILL.md): monitor production with `observe` builds, the client and server error hooks, records and OpenTelemetry, with redaction.
 - [`testing`](skills/testing/SKILL.md): test with Vitest, flush before asserting, split client and server projects, and assert on re-runs with `@solidjs/diagnostics`.

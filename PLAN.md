@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All nineteen skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
+Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All twenty skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -107,6 +107,15 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 ## solid-library
 
 - JSX source under a `solid` export condition before `import`, built with `tsc` (`jsx: "preserve"`, `jsxImportSource: "@solidjs/web"`), CSS copied. `solid-js` and `@solidjs/web` as peers. Each subpath export has its own `solid` entry.
+
+## community-primitives
+
+- A `@solid-primitives/*` package before a hand-written effect for a browser API. `latest` tag only; never `fetch` or `resource`, which peer on Solid 1.x.
+- Signatures from the installed `dist/*.d.ts`, since some READMEs still show removed APIs.
+- `make*` for fixed inputs, `create*` for reactive ones, `use*` for shared singletons.
+- Element targets as `() => el` from a `let el` ref, never a signal written in the ref.
+- Server fallbacks that match the most common client value. `makePersisted` with `name`, `hydrated: true` under SSR, and `dispose` in `onCleanup`.
+- Core Solid and the router first: async memos, `query`, `liveQuery`, `createStore`, the `auth` skill for sessions.
 
 ## testing
 
