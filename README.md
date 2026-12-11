@@ -24,6 +24,7 @@ Skills for Claude Code and other agents that support the Agent Skills format, fo
 - [`typescript`](skills/typescript/SKILL.md): tsconfig for `@solidjs/web`, typing props, routes, async memos and context, and the ambient references other skills need.
 - [`observability`](skills/observability/SKILL.md): monitor production with `observe` builds, the client and server error hooks, records and OpenTelemetry, with redaction.
 - [`testing`](skills/testing/SKILL.md): test with Vitest, flush before asserting, split client and server projects, and assert on re-runs with `@solidjs/diagnostics`.
+- [`migration`](skills/migration/SKILL.md): move a Solid 1.x app to 2.0 in order, with a scan script for 1.x patterns and guides for the router, meta, Vite plugin and SolidStart.
 
 Solid also ships skills inside its packages: `solid-2.0`, `solid-2.0-cheatsheet` and `reactivity-diagnostics` in `solid-js`, `server-components` in `@solidjs/web`, and `agent-loops` in `@solidjs/diagnostics`. The skills here point to them instead of repeating them.
 
@@ -40,7 +41,7 @@ Or copy a skill folder into `~/.claude/skills/` (all projects) or `.claude/skill
 
 ## Scope
 
-The skills cover Solid 2.0 only. They hold rules for writing new code, not for migrating from 1.x.
+The skills cover Solid 2.0 and hold rules for writing new code. The `migration` skill is the exception. It is the only one that names 1.x APIs.
 
 ## License
 

@@ -28,7 +28,7 @@ Never run `claude plugin eval`. It costs tokens.
 
 ## Accuracy
 
-Skills teach Solid 2.0 only. There are no migration skills and no 1.x content: no 1.x APIs, no "was X, now Y" notes, no upgrade steps for `vite-plugin-solid` or SolidStart. Check every API name, signature and behavior against the Solid 2.0 source or docs before writing it into a skill. Code examples must run on the Solid 2.0 version the skill names.
+Skills teach Solid 2.0. 1.x content lives only in the `migration` skill. That covers 1.x API names, "was X, now Y" maps and upgrade steps. No other skill has 1.x APIs or "was X, now Y" notes. Check every API name, signature and behavior against the Solid 2.0 source or docs before writing it into a skill. Code examples must run on the Solid 2.0 version the skill names.
 
 `PLAN.md` lists the planned skills and the rules each one holds. Update it when a skill ships or a rule changes.
 

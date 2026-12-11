@@ -1,6 +1,6 @@
 # Plan
 
-Planned skills and the rules each one holds. Solid 2.0 only, no migration content. All twenty skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
+Planned skills and the rules each one holds. Solid 2.0 only, except the `migration` skill, which is the one place for 1.x names and upgrade steps. All twenty-one skills below are written. Debugging reactivity is left to the skills Solid ships in `solid-js`, `@solidjs/web` and `@solidjs/diagnostics`, which the skills point to.
 
 ## derived-state
 
@@ -153,3 +153,13 @@ Planned skills and the rules each one holds. Solid 2.0 only, no migration conten
 
 - `observe: true` builds, `configureClientErrors` in `clientSetup`, `configureServerErrors` in `serverSetup`.
 - Records through `OBSERVE?.records.subscribe`, explicit `values` redaction, never return error details to the client.
+
+## migration
+
+- The only skill with 1.x content. Other skills stay 2.0 only and point here.
+- A "Skills per step" table names the skills to load before each step. Converted code follows them, scoped to what the step touches. Review against them is part of done.
+- Inventory first: baselines, `scripts/scan.py` (findings by phase, `fix` or `check`, exit 1 while a `fix` remains), Solid 2 releases of every dependency.
+- SolidStart is not upgraded in place: a new start-mode app that code moves into.
+- Order: dependencies as one set, then imports, reactivity, stores, async, JSX, router and meta. Then dev-mode tests, then fetches one at a time.
+- Per-fetch decision for reload behavior: default hold with `isPending`, `latest` on the control, or `Loading on`.
+- List of behavior changes that compile but break. No `batch` to `flush` swaps, no `untrack` to silence warnings, no shims that recreate 1.x APIs.
